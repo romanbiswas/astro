@@ -1,4 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  site: 'https://romanbiswas.github.io/',
+  base: '/astro', // remove this line if the repo is named YOUR-USERNAME.github.io
+});
+
