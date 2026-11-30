@@ -1,0 +1,71 @@
+---
+const faqs = [
+  {
+    q: 'How long does a project take?',
+    a: 'Most projects are finished in two to four weeks, depending on scope.',
+  },
+  {
+    q: 'Can I update the content myself?',
+    a: 'Yes. Everything is built so you can edit text and images without touching complex code.',
+  },
+  {
+    q: 'Do you offer support after launch?',
+    a: 'Yes. Every plan includes a short support window, and ongoing plans are available.',
+  },
+];
+---
+
+<section class="section soft" id="faq">
+  <div class="container narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2>Common questions</h2>
+
+    <div class="list">
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .narrow {
+    max-width: 760px;
+  }
+  .list {
+    margin-top: 32px;
+  }
+  details {
+    border-top: 1px solid var(--line);
+    padding: 20px 0;
+  }
+  details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    color: var(--muted);
+    font-weight: 400;
+  }
+  details[open] summary::after {
+    content: '\2212';
+  }
+  p {
+    margin: 12px 0 0;
+    color: var(--muted);
+  }
+</style>

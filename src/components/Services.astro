@@ -1,0 +1,67 @@
+---
+const services = [
+  {
+    title: 'Strategy',
+    text: 'Clear plans and priorities so every step moves you toward your goal.',
+  },
+  {
+    title: 'Design',
+    text: 'Clean, memorable visuals that make your brand easy to trust.',
+  },
+  {
+    title: 'Development',
+    text: 'Fast, reliable websites and tools built to last and easy to update.',
+  },
+  {
+    title: 'Support',
+    text: 'Friendly, responsive help after launch whenever you need it.',
+  },
+];
+---
+
+<section class="section soft" id="services">
+  <div class="container">
+    <p class="eyebrow">Services</p>
+    <h2>What we do</h2>
+    <p class="lead">A focused set of services, done well.</p>
+
+    <div class="grid">
+      {services.map((s, i) => (
+        <article class="card">
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .num {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 28px;
+  }
+  h3 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+  p {
+    margin: 0;
+    color: var(--muted);
+  }
+</style>

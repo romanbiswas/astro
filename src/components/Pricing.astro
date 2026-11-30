@@ -1,0 +1,97 @@
+---
+const plans = [
+  {
+    name: 'Starter',
+    price: '$499',
+    note: 'For small projects',
+    features: ['One-page website', 'Basic SEO setup', '1 round of revisions'],
+    featured: false,
+  },
+  {
+    name: 'Standard',
+    price: '$1,499',
+    note: 'Most popular',
+    features: ['Up to 5 pages', 'Contact form', 'Analytics setup', '3 rounds of revisions'],
+    featured: true,
+  },
+  {
+    name: 'Custom',
+    price: "Let's talk",
+    note: 'For bigger needs',
+    features: ['Tailored scope', 'Integrations', 'Ongoing support'],
+    featured: false,
+  },
+];
+---
+
+<section class="section" id="pricing">
+  <div class="container">
+    <p class="eyebrow">Pricing</p>
+    <h2>Straightforward pricing</h2>
+    <p class="lead">No hidden fees. Placeholder numbers: edit them to match your offer.</p>
+
+    <div class="grid">
+      {plans.map((p) => (
+        <article class={`plan ${p.featured ? 'featured' : ''}`}>
+          <p class="note">{p.note}</p>
+          <h3>{p.name}</h3>
+          <p class="price">{p.price}</p>
+          <ul>
+            {p.features.map((f) => <li>{f}</li>)}
+          </ul>
+          <a class={`btn ${p.featured ? '' : 'ghost'}`} href="#contact">Choose {p.name}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+    align-items: stretch;
+  }
+  .plan {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .plan.featured {
+    border-color: var(--text);
+    box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+  }
+  .note {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  h3 {
+    font-size: 1.25rem;
+  }
+  .price {
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin: 12px 0 20px;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    flex: 1;
+  }
+  li {
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .btn {
+    text-align: center;
+  }
+</style>
